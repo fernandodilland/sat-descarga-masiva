@@ -1,0 +1,51 @@
+[package]
+name = "sat-descarga-masiva"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Cliente del servicio web de descarga masiva de CFDI y retenciones del SAT, versión 1.5"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/sat-descarga-masiva"
+documentation = "https://docs.rs/sat-descarga-masiva"
+readme = "README.md"
+keywords = ["sat", "cfdi", "mexico", "invoice", "soap"]
+categories = ["finance", "api-bindings"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = []
+## Envía las peticiones con `reqwest`.
+cliente = ["dep:reqwest"]
+
+[dependencies]
+base64 = "0.23"
+pkcs8 = { version = "0.11", features = ["encryption", "3des", "sha1-insecure"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"], optional = true }
+roxmltree = "0.21"
+rsa = { version = "0.10", features = ["getrandom", "pkcs1v15"] }
+sha1 = { version = "0.11", features = ["oid"] }
+x509-cert = { version = "0.3", default-features = false }
+
+[dev-dependencies]
+proptest = "1"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt"] }
+
+[[example]]
+name = "descargar"
+required-features = ["cliente"]
+
+[[test]]
+name = "cliente"
+required-features = ["cliente"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
